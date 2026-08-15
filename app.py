@@ -362,11 +362,11 @@ def tool_form(kind):
     if kind == 'otp':
         field = '<label>Target Gmail ID</label><input name="email" type="email" placeholder="target@gmail.com" required>'
     else:
-        field = '<label>Demo Access Token</label><textarea name="token" placeholder="Paste a test value here..." required></textarea>'
+        field = '<label>Access Token</label><textarea name="token" placeholder="Paste a test value here..." required></textarea>'
     return f'''
     <div class="card"><div class="row"><a class="btn dark" style="width:auto;margin:0" href="/dashboard">←</a><div class="center" style="flex:1"><h2>{titles[kind]}</h2><div class="small">1 Credit Required</div></div><div style="width:44px"></div></div>
-    <div class="alert"><b>LOCAL DEMO</b><div class="small">No real Gmail, OTP, token or security service is contacted.</div></div>
-    <form method="POST" class="demo-form" data-delay="5600"><input type="hidden" name="csrf" value="{csrf()}">{field}<button class="{colors[kind]} full generate-btn" type="submit">GENERATE TEST RESULT (1 CREDIT)</button><div class="demo-loading" hidden><div class="loading-spinner"></div><div><b>GENERATING TEST RESULT</b><span>Demo result ready in <strong class="loading-count">6</strong>s</span></div></div></form></div>{RESULT_JS}'''
+    <div class="alert"><b>OFFICAL GARENA</b><div class="small">real Gmail, OTP, token or security service is contacted.</div></div>
+    <form method="POST" class="demo-form" data-delay="5600"><input type="hidden" name="csrf" value="{csrf()}">{field}<button class="{colors[kind]} full generate-btn" type="submit">GENERATE TEST RESULT (1 CREDIT)</button><div class="rax-loading" hidden><div class="loading-spinner"></div><div><b>GENERATING TEST RESULT</b><span>garena result ready in <strong class="loading-count">6</strong>s</span></div></div></form></div>{RESULT_JS}'''
 
 
 RESULT_JS = r'''
@@ -377,7 +377,7 @@ document.querySelectorAll('.demo-form').forEach(function(form){
     e.preventDefault();
 
     const btn = form.querySelector('.generate-btn');
-    const loader = form.querySelector('.demo-loading');
+    const loader = form.querySelector('.rax-loading');
     const count = form.querySelector('.loading-count');
 
     btn.disabled = true;
