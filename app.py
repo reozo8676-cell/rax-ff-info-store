@@ -351,4 +351,53 @@ def buy():
 @login_required
 def history():
     user = me(); conn = db()
-    rows = conn.execute(
+        rows = conn.execute(
+        """SELECT action, amount, old_credits, new_credits, reason, created_at
+           FROM credit_history
+           WHERE user_id=?
+           ORDER BY id DESC""",
+        (user["id"],)
+    ).fetchall()
+    conn.close()
+
+    items = ""
+    for row in rows:
+        items += f"""
+        <tr>
+          <td>{row["action"]}</td>
+          <td>{row["amount"]}</td>
+          <td>{row["old_credits"]} → {row["new_credits"]}</td>
+          <td>{row["reason"]}</td>
+          <td>{row["created_at"]}</td>
+        </tr>
+        """
+
+    if not items:
+        items = """
+        <tr>
+          <td colspan="5" class="small">No transactions yet.</td>
+        </tr>
+        """
+
+    content = f"""
+    <div class="card">
+      <h2>TRANSACTION HISTORY</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Amount</th>
+              <th>Credits</th>
+              <th>Reason</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>{items}</tbody>
+        </table>
+      </div>
+      <a class="btn dark full" href="/dashboard">BACK TO HOME</a>
+    </div>
+    """
+
+    return page(content, "History")
