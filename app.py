@@ -233,7 +233,7 @@ BASE = r'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport
 {% else %}<a class="nav-link" href="{{ url_for('login') }}">Login</a><a class="nav-link" href="{{ url_for('signup') }}">Signup</a>{% endif %}
 </div></div></nav>
 <div class="wrap">{% with ms=get_flashed_messages(with_categories=true) %}{% for cat,msg in ms %}<div class="alert {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}{{content|safe}}</div>
-<footer>RAX FF INFO STORE • Local Testing Website • Garena only</footer></body></html>'''
+<footer>RAX FF INFO STORE • Testing Portal</footer></body></html>'''
 
 
 def page(content, title=APP_NAME):
@@ -321,8 +321,8 @@ def dashboard():
     <div class="card"><div class="small">ACCOUNT BALANCE</div><h1>{user['credits']} <span style="font-size:13px;color:#00d7ff">CREDITS</span></h1><div class="grid"><a class="btn green" href="/buy-credits">BUY CREDITS</a><a class="btn dark" href="/history">TRANSACTIONS</a></div></div>
     <div class="card"><h3>DIRECT CONTACT HELP & SUPPORT</h3><p class="small">Need help? Direct call ya WhatsApp support use karo.</p><div class="support-actions"><a class="btn green" href="tel:{SUPPORT_PHONE}">☎ CALL {SUPPORT_PHONE}</a><a class="btn dark" href="https://wa.me/{SUPPORT_WHATSAPP}" target="_blank" rel="noopener">◉ WHATSAPP</a></div></div>
     <div class="card"><h3>AVAILABLE TOOLS</h3>
-      <div class="tool"><div class="row"><b>01 SSO Double Unsub OTP</b><span class="pill">1 CR</span></div><div class="small">RAX • 6-digit verification code</div><a class="btn green full" href="/otp">OPEN TOOL</a></div>
-      <div class="tool"><div class="row"><b>02 Check Security Code</b><span class="pill">1 CR</span></div><div class="small">RAX • 6-digit verification code</div><a class="btn orange full" href="/security">OPEN TOOL</a></div>
+      <div class="tool"><div class="row"><b>01 SSO Double Unsub OTP</b><span class="pill">1 CR</span></div><div class="small">Garena-style test mode • 6-digit test code</div><a class="btn green full" href="/otp">OPEN TOOL</a></div>
+      <div class="tool"><div class="row"><b>02 Check Security Code</b><span class="pill">1 CR</span></div><div class="small">Garena-style test mode • 6-digit test code</div><a class="btn orange full" href="/security">OPEN TOOL</a></div>
     </div>'''
     return page(content, 'Dashboard')
 
@@ -351,4 +351,4 @@ def buy():
 @login_required
 def history():
     user = me(); conn = db()
-    r
+    rows = conn.execute(
